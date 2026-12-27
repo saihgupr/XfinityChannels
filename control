@@ -1,0 +1,9 @@
+Package: com.saihgupr.xfinitychannels
+Name: Xfinity Channels
+Version: 0.3.9
+Architecture: iphoneos-arm
+Description: Channel up/down gestures for the Xfinity Stream player.
+Maintainer: saihgupr
+Author: saihgupr
+Section: Tweaks
+Depends: mobilesubstrate

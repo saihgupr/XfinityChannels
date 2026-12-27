@@ -1,0 +1,109 @@
+{
+  "api": 1,
+  "id": "xfinity",
+  "name": "Xfinity Stream",
+  "icon": "tv",
+  "requires": ["{jbroot}/usr/bin/xfch"],
+  "actions": [
+    {
+      "command": "up",
+      "name": "Channel Up",
+      "icon": "chevron.up",
+      "options": [
+        {
+          "id": "filter",
+          "title": "Channels",
+          "choices": [
+            { "word": "favorites", "label": "Favorites Only", "value": "--favorites" },
+            { "word": "all", "label": "All Channels", "value": "--all" }
+          ]
+        }
+      ],
+      "run": [
+        { "exec": ["{jbroot}/usr/bin/xfch", "up", "{filter}"], "as": "ran", "stopOnError": true },
+        { "exec": ["{jbroot}/usr/bin/xfch", "up", "{word1}"], "if": { "var": "ran", "unset": true }, "as": "ran", "stopOnError": true },
+        { "defaults": { "domain": "com.saihgupr.xfch", "key": "favoritesOnly", "read": true, "as": "fav" }, "if": { "var": "ran", "unset": true } },
+        { "notify": "com.saihgupr.xfch.chup", "state": 1, "if": { "var": "fav", "is": "On" } },
+        { "notify": "com.saihgupr.xfch.chup", "state": 0, "if": { "var": "fav", "is": "Off" } }
+      ],
+      "banner": false
+    },
+    {
+      "command": "down",
+      "name": "Channel Down",
+      "icon": "chevron.down",
+      "options": [
+        {
+          "id": "filter",
+          "title": "Channels",
+          "choices": [
+            { "word": "favorites", "label": "Favorites Only", "value": "--favorites" },
+            { "word": "all", "label": "All Channels", "value": "--all" }
+          ]
+        }
+      ],
+      "run": [
+        { "exec": ["{jbroot}/usr/bin/xfch", "down", "{filter}"], "as": "ran", "stopOnError": true },
+        { "exec": ["{jbroot}/usr/bin/xfch", "down", "{word1}"], "if": { "var": "ran", "unset": true }, "as": "ran", "stopOnError": true },
+        { "defaults": { "domain": "com.saihgupr.xfch", "key": "favoritesOnly", "read": true, "as": "fav" }, "if": { "var": "ran", "unset": true } },
+        { "notify": "com.saihgupr.xfch.chdown", "state": 1, "if": { "var": "fav", "is": "On" } },
+        { "notify": "com.saihgupr.xfch.chdown", "state": 0, "if": { "var": "fav", "is": "Off" } }
+      ],
+      "banner": false
+    },
+    {
+      "command": "tune",
+      "name": "Tune Channel",
+      "icon": "number",
+      "input": {
+        "title": "Channel or Station",
+        "placeholder": "514 or Relaxing Vibes"
+      },
+      "assistantPhrases": [
+        "play {input} on xfinity stream",
+        "play {input} on xfinity",
+        "play {input} on stream",
+        "put on {input} on xfinity stream",
+        "put on {input} on xfinity",
+        "put on {input} on stream",
+        "put {input} on xfinity stream",
+        "put {input} on xfinity",
+        "put {input} on stream",
+        "tune to {input} on xfinity stream",
+        "tune to {input} on xfinity",
+        "tune to {input} on stream",
+        "tune {input} on xfinity stream",
+        "tune {input} on xfinity",
+        "tune {input} on stream",
+        "watch {input} on xfinity stream",
+        "watch {input} on xfinity",
+        "watch {input} on stream",
+        "switch to {input} on xfinity stream",
+        "switch to {input} on xfinity",
+        "switch to {input} on stream",
+        "turn on {input} on xfinity stream",
+        "turn on {input} on xfinity",
+        "turn on {input} on stream",
+        "play on xfinity stream {input}",
+        "play on xfinity {input}",
+        "play on stream {input}"
+      ],
+      "run": [
+        { "command": "open com.comcast.cim.x2" },
+        { "exec": ["{jbroot}/usr/bin/xfch", "tune", "{input}"] }
+      ],
+      "banner": false
+    }
+  ],
+  "settings": [
+    {
+      "id": "favorites_only",
+      "title": "Favorites Only",
+      "type": "switch",
+      "domain": "com.saihgupr.xfch",
+      "key": "favoritesOnly",
+      "default": false,
+      "note": "Channel Up and Channel Down step through favorite channels only."
+    }
+  ]
+}

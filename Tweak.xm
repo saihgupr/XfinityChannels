@@ -1369,7 +1369,7 @@ static void XFAirPlayHideTick(void) {
 %end
 
 %ctor {
-    XFLog(@"tweak loaded v0.3.9 (station name tune)");
+    XFLog(@"tweak loaded v1.0.0 (station name tune)");
     XFAirPlayTimer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
     if (XFAirPlayTimer) {
         dispatch_source_set_timer(XFAirPlayTimer,
